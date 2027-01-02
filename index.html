@@ -125,6 +125,7 @@ body.noscroll{overflow:hidden}
 .fld{display:flex;flex-direction:column;gap:6px;margin:10px 0;flex:1;min-width:0}.fld>span{font-size:14px;color:var(--mut)}
 .fld input{width:100%;padding:12px;font-size:16px;border:1px solid var(--bd);border-radius:10px;background:#15181b;color:var(--ink)}
 label.btn{display:flex;align-items:center;justify-content:center;text-align:center}
+.kbdg{display:inline-block;vertical-align:2px;font-size:11px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:999px;border:1px solid currentColor;margin-left:4px;white-space:nowrap}.k-machine{color:#e3a64a}.k-free{color:#8fd0a0}.k-cable{color:#8fb8de}.k-bw{color:#a9adb3}.k-cardio{color:#c79be0}
 .uhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.uhead b{font-size:15px}
 .useg{display:inline-flex;border:1px solid var(--bd);border-radius:10px;overflow:hidden}.useg button{min-width:52px;min-height:40px;border:0;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}.useg button.on{background:#073763;color:#CFE2F3}
 .nextc .prow{border-bottom:1px solid var(--bd)}.nextc .prow:last-of-type{border-bottom:0}.nl{font-size:14px;color:var(--acc);font-weight:600;margin-top:2px}
@@ -495,6 +496,115 @@ EX.push({id:'dip',n:'Forward-Lean Dip',role:'push',eq:'bw',reps:[6,12],work:['Ch
  cardio('elliptical','Elliptical','elliptical','Low-impact striding with arms and legs working together.',
   'Stand tall over the pedals, whole foot down, light hands on the moving handles.','Lower the resistance and slow the stride for the last two minutes.',
   ['Quads','Glutes','Hamstrings'],['quads','glutes','hams','delts'],ellF);}
+// ---------- v6: machines + free-weight equivalents ----------
+// side-view machines use anim.ms (machine drawing); front-view moves use anim.front (locked front camera)
+EX.push(
+{id:'mchest',n:'Machine Chest Press',role:'push',eq:'mach',reps:[8,12],work:['Chest','Arms','Shoulders'],stress:['Shoulders'],act:['pecs','triceps','delts'],
+ desc:'Seated press on a weight-stack machine. The handles run on a fixed path, so you can push hard without balancing the load.',
+ cue:'Seat height so the handles line up with mid-chest. Back and head on the pad, shoulder blades pulled down. Press straight out without locking the elbows hard.',stretch:'Let the handles come back until you feel a stretch across the chest, with the shoulders still on the pad.',
+ anim:{ms:'chest',frames:[
+  [{H:[40,67],t:-10,f1:[62,91],f2:[60,91],W1:[45,45],W2:[44,45],eb1:1,eb2:1},'Back on the pad, handles at mid-chest',700,0],
+  [{W1:[62,44],W2:[61,44]},'Press the handles straight out',900,1],
+  [{},'Pause 1 s, elbows soft',400,1],
+  [{W1:[45,45],W2:[44,45]},'Return slowly for 3 s to a chest stretch',1400,0]]}},
+{id:'mshoulder',n:'Machine Shoulder Press',role:'push',eq:'mach',reps:[8,12],work:['Shoulders','Arms'],stress:['Shoulders','Neck'],act:['delts','triceps','traps'],
+ desc:'Seated overhead press on a weight-stack machine.',
+ cue:'Seat height so the handles start at shoulder level. Ribs down, back on the pad. Press up until the arms are nearly straight.',stretch:'Lower until the hands are level with the shoulders; stop there if the shoulders pinch.',
+ anim:{ms:'shoulder',frames:[
+  [{H:[40,67],t:-4,f1:[62,91],f2:[60,91],W1:[44,39],W2:[43,39],eb1:1,eb2:1},'Back on the pad, handles at shoulder height',700,0],
+  [{W1:[43,15],W2:[42,15]},'Press straight up, ribs down',900,1],
+  [{},'Pause near lockout',400,1],
+  [{W1:[44,39],W2:[43,39]},'Lower for 3 s to shoulder height',1400,0]]}},
+{id:'mrow',n:'Seated Machine Row',role:'pull',eq:'mach',reps:[10,12],work:['Upper back','Arms'],stress:[],act:['lats','traps','biceps','delts'],
+ desc:'Chest-supported row on a weight-stack machine. The pad takes the lower back out of it.',
+ cue:'Chest on the pad, feet braced. Pull the elbows back past the ribs and squeeze the shoulder blades together.',stretch:'Let the arms go long and the shoulder blades spread forward at the start of each rep.',
+ anim:{ms:'row',frames:[
+  [{H:[38,67],t:6,f1:[60,88],f2:[58,88],d1:[.5,-1],d2:[.5,-1],W1:[65,45],W2:[64,45]},'Chest on the pad, arms long',700,0],
+  [{W1:[44,49],W2:[43,49]},'Pull the elbows back past the ribs',900,1],
+  [{},'Squeeze the shoulder blades 1 s',500,1],
+  [{W1:[65,45],W2:[64,45]},'Return slowly, let the shoulders reach',1300,0]]}},
+{id:'mcrunch',n:'Machine Ab Crunch',role:'core',eq:'mach',reps:[10,15],work:['Core'],stress:[],act:['abs'],
+ desc:'Seated crunch against a weight stack: curl the ribs toward the hips.',
+ cue:'Feet under the rollers, hands on the handles by your head. Curl the ribs down toward the hips; the arms just hold on.',stretch:'Return until the back is tall against the pad; keep tension on the stack.',
+ anim:{ms:'crunch',frames:[
+  [{H:[40,67],t:-6,f1:[61,89],f2:[59,89],w1:[5,-5],w2:[4,-5]},'Sit tall, hands on the handles by your head',700,0],
+  [{t:26},'Exhale and curl the ribs toward the hips',1000,1],
+  [{},'Squeeze the abs 1 s',500,1],
+  [{t:-6},'Uncurl slowly for 3 s',1400,0]]}},
+{id:'captain',n:'Captain’s Chair Leg Raise',role:'core',eq:'bw',reps:[8,15],work:['Core','Hips'],stress:['Shoulders'],act:['abs','forearms'],
+ desc:'Back on the pad, forearms on the rests: lift the knees without swinging.',
+ cue:'Press down through the forearms so the shoulders stay away from the ears. Curl the pelvis and lift the knees above the hips.',stretch:'Let the legs hang straight between reps; don’t swing into the next one.',
+ anim:{ms:'captain',frames:[
+  [{H:[45,51],t:0,f1:[46,90],f2:[44,90],W1:[57,40],W2:[56,40],eb1:1,eb2:1},'Back on the pad, forearms pressing down',700,0],
+  [{H:[47,49],t:-8,f1:[64,62],f2:[62,62]},'Curl the pelvis, knees above the hips',1000,1],
+  [{},'Pause — no swing',400,1],
+  [{H:[45,51],t:0,f1:[46,90],f2:[44,90]},'Lower slowly',1300,0]]}},
+{id:'cablecrunch',n:'Kneeling Cable Crunch',role:'core',eq:'cable',reps:[10,15],work:['Core'],stress:[],act:['abs'],
+ desc:'Kneel facing a high pulley and crunch the rope down toward your knees.',
+ cue:'Rope beside the head, hips stay still. Curl the ribs toward the hips, bringing the elbows toward the thighs.',stretch:'Rise back up until the abs are long, without letting the hips sit back.',
+ anim:{cable:[94,-4],frames:[
+  [{H:[52,67],t:12,f1:[34,92],f2:[33,92],d1:[-1,.1],d2:[-1,.1],w1:[4,-6],w2:[3,-6]},'Kneel, rope beside the head, hips high',700,0],
+  [{t:48},'Exhale and curl the elbows toward the thighs',1000,1],
+  [{},'Squeeze the abs 1 s',400,1],
+  [{t:12},'Uncurl slowly, hips stay put',1300,0]]}},
+// front view
+{id:'mabd',n:'Machine Hip Abduction',role:'hips',eq:'mach',reps:[12,20],work:['Hips','Glutes'],stress:[],act:['abductors','glutes'],
+ desc:'Seated machine: press the knees apart against the pads to work the outer hips.',
+ cue:'Sit back against the pad, pads on the outside of the knees. Push the knees apart, pause, then close slowly.',stretch:'Let the pads bring the knees together under control; don’t let the stack slam.',
+ anim:{front:{fz:5,toe:.25,eo:.4},fm:'abd',frames:[
+  [{H:[44,66],t:-8,f1:[62,87],f2:[62,87],fz1:5,fz2:-5,ko:0,W1:[47,71],W2:[47,71],z1:13,z2:-13},'Back on the pad, knees together',700,0],
+  [{fz1:14,fz2:-14,ko:1.6},'Push the knees apart',900,1],
+  [{},'Hold 1 s',500,1],
+  [{fz1:5,fz2:-5,ko:0},'Close slowly for 3 s',1400,0]]}},
+{id:'madd',n:'Machine Hip Adduction',role:'hips',eq:'mach',reps:[12,20],work:['Hips'],stress:[],act:['adductors'],
+ desc:'Seated machine: squeeze the knees together against the pads to work the inner thighs.',
+ cue:'Start with the knees only as wide as feels comfortable. Squeeze them together, pause, then open slowly.',stretch:'Open to a gentle inner-thigh stretch; stop short of any pinch in the groin.',
+ anim:{front:{fz:5,toe:.25,eo:.4},fm:'add',frames:[
+  [{H:[44,66],t:-8,f1:[62,87],f2:[62,87],fz1:14,fz2:-14,ko:1.6,W1:[47,71],W2:[47,71],z1:13,z2:-13},'Knees wide against the pads',700,0],
+  [{fz1:5,fz2:-5,ko:0},'Squeeze the knees together',900,1],
+  [{},'Hold 1 s',500,1],
+  [{fz1:14,fz2:-14,ko:1.6},'Open slowly for 3 s',1400,0]]}},
+{id:'mtorso',n:'Machine Torso Rotation',role:'core',eq:'mach',reps:[10,12],unit:'/side',work:['Core'],stress:['Lower back'],act:['obliques','abs'],
+ desc:'Seated rotation against a weight stack for the obliques.',
+ cue:'Hips square on the seat, chest against the pad. Rotate from the ribs, not the arms, and keep the motion slow.',stretch:'Return past the middle only as far as feels easy on the lower back.',
+ anim:{front:{fz:5,toe:.2,eo:.6},fm:'torso',frames:[
+  [{H:[44,66],t:0,f1:[62,88],f2:[62,88],yaw:0,W1:[55,45],W2:[55,45],z1:6,z2:-6},'Hips square, chest on the pad',600,0],
+  [{yaw:34},'Rotate from the ribs',900,1],
+  [{},'Pause 1 s',400,1],
+  [{yaw:0},'Return slowly',1100,0],
+  [{yaw:-34},'Then rotate to the other side',900,1],
+  [{},'Pause 1 s',400,1],
+  [{yaw:0},'Return slowly',1100,0]]}},
+{id:'latwalk',n:'Banded Lateral Walk',role:'hips',eq:'band',reps:[10,16],unit:'/side',work:['Hips','Glutes'],stress:[],act:['abductors','glutes','quads'],
+ desc:'Band above the knees, quarter squat, step sideways. The free-weight-room version of the abductor machine.',
+ cue:'Sit into a quarter squat, chest up. Step wide with the lead leg, then follow without letting the feet touch or the band go slack.',stretch:'Stay low the whole set; the burn on the outer hip is the point.',
+ anim:{front:{fz:6,toe:.2,eo:.5},fm:'band',frames:[
+  [{H:[50,59],t:12,f1:[52,91],f2:[52,91],fz1:6,fz2:-6,hz:0,W1:[58,50],W2:[58,50],z1:2.5,z2:-2.5},'Quarter squat, band above the knees',600,0],
+  [{f1:[52,87],fz1:11,hz:2},'Step out wide with the lead leg',350,1],
+  [{f1:[52,91],fz1:15,hz:4.5},'Step out wide with the lead leg',300,1],
+  [{f2:[52,87],fz2:-1,hz:7},'Follow with the trail leg — keep the band tight',350,1],
+  [{f2:[52,91],fz2:3,hz:9},'Follow with the trail leg — keep the band tight',300,1],
+  [{f2:[52,87],fz2:-2,hz:7},'Walk back the other way',350,1],
+  [{f2:[52,91],fz2:-6,hz:4.5},'Walk back the other way',300,1],
+  [{f1:[52,87],fz1:10,hz:2},'Stay low, feet never touch',350,1],
+  [{f1:[52,91],fz1:6,hz:0},'Stay low, feet never touch',300,1]]}},
+{id:'copen',n:'Copenhagen Side Plank',role:'hips',eq:'bw',reps:[15,40],unit:'s',work:['Hips','Core'],stress:['Knees'],act:['adductors','obliques','abs'],
+ desc:'Side plank with the top leg on a bench: the inner thigh holds you up. The bodyweight match for the adductor machine.',
+ cue:'Top foot on the bench, bottom forearm under the shoulder. Lift the hips into a straight line and hold. Easier: put the knee on the bench instead of the foot.',stretch:'Breathe slowly through the hold; lower the hips before the form breaks.',
+ anim:{front:{fz:4,toe:.1,eo:2.4},fm:'copen',roll:90,frames:[
+  [{H:[50,50],t:0,f1:[50,91],f2:[50,89],fz1:4,fz2:-12,W1:[52,52],W2:[50,12],z1:9,z2:-22},'Top foot on the bench, forearm under the shoulder',800,1],
+  [{f2:[50,91],fz2:-4},'Lift the bottom leg to meet the bench',900,1],
+  [{},'Hold the straight line, breathe',1400,1],
+  [{f2:[50,89],fz2:-12},'Lower the bottom leg, hips stay up',900,1]]}},
+{id:'rtwist',n:'Dumbbell Russian Twist',role:'core',eq:'db',reps:[8,12],unit:'/side',work:['Core'],stress:['Lower back'],act:['obliques','abs'],
+ desc:'Seated lean-back twist with one dumbbell. The free-weight match for the rotary torso machine.',
+ cue:'Lean back until the abs switch on, spine long. Turn the ribs and the bell together, side to side; the hips stay still.',stretch:'Keep it slow; lift the feet only when it’s easy with them down.',
+ anim:{front:{fz:5,toe:.2,eo:.5},fm:'twist',prop:'dbh',frames:[
+  [{H:[40,86],t:-30,f1:[71,91],f2:[71,91],yaw:0,W1:[45,62],W2:[45,62],z1:2.5,z2:-2.5},'Lean back, bell at the chest',600,0],
+  [{yaw:45},'Turn the ribs and bell to one side',800,1],
+  [{yaw:0},'Back through the middle',600,0],
+  [{yaw:-45},'Turn to the other side',800,1],
+  [{yaw:0},'Back through the middle',600,0]]}});
 const byId=Object.fromEntries(EX.map(e=>[e.id,e]));
 // ---------- explore metadata: pace + common mistakes ----------
 const XM={
@@ -577,17 +687,39 @@ treadmill:['No weight. Easy pace you could talk at.','Steady effort for the full
 elliptical:['No weight. Light hands on the moving handles.','Steady effort for the full time.'],
 rower:['No weight. Both hands on the handle.','Steady effort for the full time.'],
 bike:['No weight. Light grip on the bars.','Steady effort for the full time.']};
+// ---------- v6: machine equipment, kinds, twins ----------
+Object.assign(EQL,{mchest:'Chest press',mshoulder:'Shoulder press',mrow:'Seated row',mabd:'Hip abductor',madd:'Hip adductor',mcrunch:'Ab crunch',mtorso:'Rotary torso',captain:'Captain’s chair (leg raise)'});
+const MACH=['mchest','mshoulder','mrow','mabd','madd','mcrunch','mtorso','captain'];
+const EQG=[['Free weights & bodyweight',['db','kb','barbell','rack','bench','ball','band','trx','pullbar','dipbar']],['Machines',['cable',...MACH]],['Cardio',CARDIO]];
+Object.assign(REQ,{mchest:['mchest'],mshoulder:['mshoulder'],mrow:['mrow'],mabd:['mabd'],madd:['madd'],mcrunch:['mcrunch'],mtorso:['mtorso'],captain:['captain'],cablecrunch:['cable'],latwalk:['band'],copen:['bench'],rtwist:['db']});
+// each machine shares a family with its free-weight twin, so a session never gets both
+Object.assign(FAM,{mchest:'flatpress',mshoulder:'ohp',mrow:'row',captain:'hang',mcrunch:'crunch',cablecrunch:'crunch',mabd:'abd',latwalk:'abd',madd:'add',copen:'add',mtorso:'twist',rtwist:'twist'});
+const TWIN={mchest:'bench',mshoulder:'press',mrow:'row',captain:'kneeraise',mcrunch:'cablecrunch',mabd:'latwalk',madd:'copen',mtorso:'rtwist'};
+Object.assign(ISO,{mabd:1,madd:1});
+Object.assign(HS,{
+mchest:['Machine stack; one handle in each hand.',BOTHA],
+mshoulder:['Machine stack; one handle in each hand.',BOTHA],
+mrow:['Machine stack; one handle in each hand.',BOTHA],
+mabd:['Machine stack; pads on the outside of the knees.',BOTHL],
+madd:['Machine stack; pads on the inside of the knees.',BOTHL],
+mcrunch:['Machine stack; hands on the handles by your head.','Both sides work together.'],
+mtorso:['Machine stack; chest against the pad.','Do all reps to one side, then switch sides.'],
+captain:['Bodyweight on the captain’s chair.',BOTHL],
+cablecrunch:['Rope on a high pulley, one end in each hand.','Both sides work together.'],
+latwalk:['One loop band, just above the knees.','Take all steps one way, then walk back the same number.'],
+copen:['Bodyweight; top foot (or knee) on a bench.','Hold on one side for the full time, then switch sides.'],
+rtwist:['One dumbbell, held by the ends at your chest.','Alternate sides each rep; count reps per side.']});
 EX.forEach(e=>{e.req=REQ[e.id]||[];e.fam=FAM[e.id]||e.id;const h=HS[e.id]||['',''];e.hold=h[0];e.sides=h[1]});
 // ---------- locations ----------
-function defLoc(st){return{id:'home',name:'Home',u:{db:'lb',kb:'lb',bb:'lb',cable:'lb',ball:'lb'},eq:Object.keys(EQL),db:(st&&st.db)||[5,10,15,20,25,30,35,40,45,50],kb:(st&&st.kb)||[18,26,35,44,53],bar:45,bbMax:315,cMin:5,cMax:150,cStep:5,ball:15}}
+function defLoc(st){return{id:'home',name:'Home',u:{db:'lb',kb:'lb',bb:'lb',cable:'lb',ball:'lb',mach:'lb'},eq:Object.keys(EQL),db:(st&&st.db)||[5,10,15,20,25,30,35,40,45,50],kb:(st&&st.kb)||[18,26,35,44,53],bar:45,bbMax:315,cMin:5,cMax:150,cStep:5,ball:15,mMin:10,mMax:250,mStep:10,pref:'mix'}}
 function migrate(D){D.settings=D.settings||{};const st=D.settings;if(!st.ideal)st.ideal=60;if(!st.rest)st.rest=60;if(!st.rounds)st.rounds=3;if(!st.minutes)st.minutes=st.ideal;
- if(st.msgs===undefined)st.msgs=true;if(!st.cool)st.cool={on:true,min:10,inside:false,id:null};D.log=D.log||{};D.sessions=D.sessions||[];if(!Array.isArray(D.locs)||!D.locs.length){D.locs=[defLoc(st)];D.loc='home'}D.locs.forEach(l=>{l.u=Object.assign({db:'lb',kb:'lb',bb:'lb',cable:'lb',ball:'lb'},l.u||{})});if(!D.locs.some(l=>l.id===D.loc))D.loc=D.locs[0].id;D.v=3;return D}
+ if(st.msgs===undefined)st.msgs=true;if(!st.cool)st.cool={on:true,min:10,inside:false,id:null};D.log=D.log||{};D.sessions=D.sessions||[];if(!Array.isArray(D.locs)||!D.locs.length){D.locs=[defLoc(st)];D.loc='home'}D.locs.forEach(l=>{l.u=Object.assign({db:'lb',kb:'lb',bb:'lb',cable:'lb',ball:'lb'},l.u||{});if(!l.u.mach)l.u.mach=l.u.cable||'lb';if(l.mMin==null){const d=l.u.mach==='kg'?{mMin:5,mMax:110,mStep:5}:{mMin:10,mMax:250,mStep:10};l.mMin=d.mMin;l.mMax=d.mMax;l.mStep=d.mStep}if(!l.pref)l.pref='mix'});if(!D.locs.some(l=>l.id===D.loc))D.loc=D.locs[0].id;D.v=4;return D}
 migrate(S);
 function curLoc(){const id=(S.current&&S.current.loc)||S.loc;return S.locs.find(l=>l.id===id)||S.locs[0]}
 function hasEq(e,L){L=L||curLoc();return e.req.every(k=>L.eq.includes(k))}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function plateMath(total,bar,u){u=u||'lb';let side=(total-bar)/2;if(side<0)return'';const out=[];for(const p of(u==='kg'?[25,20,15,10,5,2.5,1.25]:[45,35,25,10,5,2.5])){while(side>=p-1e-9){out.push(p);side-=p}}return out.length?out.join(' + ')+' '+u+' per side':'Empty bar'}
-function wLabel(eq){const u=uOf(eq);return eq==='db'?`Weight (${u}, per dumbbell)`:eq==='kb'?`Kettlebell (${u})`:eq==='bb'?`Total (${u}, incl. bar)`:eq==='cable'?`Stack (${u})`:eq==='ball'?`Ball (${u})`:`Weight (${u})`}
+function wLabel(eq){const u=uOf(eq);return eq==='db'?`Weight (${u}, per dumbbell)`:eq==='kb'?`Kettlebell (${u})`:eq==='bb'?`Total (${u}, incl. bar)`:eq==='cable'||eq==='mach'?`Stack (${u})`:eq==='ball'?`Ball (${u})`:`Weight (${u})`}
 
 Object.assign(XM,{
 dip:['2 s down · 1 s pause · 1 s up',['Staying upright, which shifts the work to the triceps','Dropping too deep and letting the shoulders roll forward']],
@@ -595,6 +727,19 @@ treadmill:['Easy, conversational effort',['Holding the rails tight, which cuts t
 bike:['Easy, conversational effort · 70–90 rpm',['Saddle too low, so the knees work in a cramped range','Rocking the hips side to side'],'Breathe easily; you should be able to hold a conversation.'],
 rower:['About 20 strokes a minute, drive quick, return slow',['Pulling with the arms before the legs finish','Rounding the back at the catch'],'Exhale on the drive, inhale on the return.'],
 elliptical:['Easy, conversational effort',['Leaning on the console','Lifting the heels so the calves do all the work'],'Breathe easily; you should be able to hold a conversation.']});
+Object.assign(XM,{
+mchest:['1 s press · 1 s pause · 3 s return',['Seat too low, so the handles start at the shoulders','Shoulders rolling forward off the pad at the end of the press']],
+mshoulder:['1 s up · 1 s pause · 3 s down',['Arching the lower back off the pad to finish the rep','Letting the stack touch down between reps']],
+mrow:['1 s pull · 1 s squeeze · 3 s return',['Leaning back off the chest pad to move the weight','Shrugging toward the ears instead of driving the elbows back']],
+mcrunch:['1 s curl · 1 s squeeze · 3 s return',['Pulling with the arms instead of curling the ribs','Going so heavy that the hips lift off the seat']],
+captain:['1 s up · 1 s pause · 3 s down',['Swinging the legs to build momentum','Shoulders sinking up toward the ears']],
+cablecrunch:['1 s curl · 1 s squeeze · 3 s up',['Sitting the hips back so it becomes a hip hinge','Pulling the rope down with the arms']],
+mabd:['1 s out · 1 s hold · 3 s in',['Leaning forward off the back pad','Letting the stack slam between reps']],
+madd:['1 s in · 1 s hold · 3 s out',['Starting wider than is comfortable','Bouncing out of the open position']],
+mtorso:['2 s turn · 1 s pause · 2 s return',['Twisting with the arms while the ribs stay put','Going heavy enough to jerk the lower back']],
+latwalk:['One steady step per second',['Standing up tall so the hips stop working','Letting the feet touch and the band go slack']],
+copen:['Steady hold · slow breathing',['Hips sagging toward the floor','Rolling the top hip forward out of line']],
+rtwist:['1 s each side · smooth, no bounce',['Moving only the arms while the chest faces forward','Rounding the lower back into a slump']]});
 EX.forEach(e=>{const m=XM[e.id]||[];e.pace=m[0]||'Controlled — slow on the way down';e.mist=m[1]||[];e.breath=m[2]||'Inhale and brace before the lowering phase; exhale through the hardest part of the lift.'});
 
 // ---------- animation engine ----------
@@ -605,14 +750,16 @@ const add=(p,v,k=1)=>[p[0]+v[0]*k,p[1]+v[1]*k];
 function ik(a,b,L1,L2,side){let dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||.001;const ux=dx/d,uy=dy/d;d=Math.max(Math.abs(L1-L2)+.05,Math.min(d,L1+L2-.05));
  const aa=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-aa*aa));return[[a[0]+ux*aa+side*uy*h,a[1]+uy*aa-side*ux*h],[a[0]+ux*d,a[1]+uy*d]]}
 const shoulderOf=p=>[p.H[0]+LEN.to*Math.sin(rd(p.t)),p.H[1]-LEN.to*Math.cos(rd(p.t))];
+const XK=['z1','z2','ko','fz1','fz2','hz','yaw'];
 EX.forEach(e=>{let prev={d1:[1,0],d2:[1,0],eb1:1,eb2:1};const steps=[];
  e.F=e.anim.frames.map(([p,label,ms,w,m])=>{const q=Object.assign({},prev,p);['1','2'].forEach(k=>{if(p['w'+k])delete q['W'+k];if(p['W'+k])delete q['w'+k]});prev=q;
   const S=shoulderOf(q);const T1=q.W1||add(S,q.w1),T2=q.W2||add(S,q.w2);if(!steps.includes(label))steps.push(label);
-  return{H:q.H,t:q.t,f1:q.f1,f2:q.f2,d1:q.d1,d2:q.d2,T1,T2,eb1:q.eb1,eb2:q.eb2,ms,w:w?1:0,m,si:steps.indexOf(label)}});
+  return{H:q.H,t:q.t,f1:q.f1,f2:q.f2,d1:q.d1,d2:q.d2,T1,T2,eb1:q.eb1,eb2:q.eb2,X:Object.fromEntries(XK.map(k=>[k,q[k]])),ms,w:w?1:0,m,si:steps.indexOf(label)}});
  e.steps=steps;e.total=e.F.reduce((a,x)=>a+x.ms,0)});
 function state(e,ts){let tt=ts%e.total,i=0;while(tt>e.F[i].ms){tt-=e.F[i].ms;i++}const a=e.F[(i-1+e.F.length)%e.F.length],b=e.F[i];
  let s=tt/b.ms;s=s<.5?2*s*s:1-Math.pow(-2*s+2,2)/2;
  const P={H:lp(a.H,b.H,s),t:lerp(a.t,b.t,s),f1:lp(a.f1,b.f1,s),f2:lp(a.f2,b.f2,s),d1:lp(a.d1,b.d1,s),d2:lp(a.d2,b.d2,s),T1:lp(a.T1,b.T1,s),T2:lp(a.T2,b.T2,s),eb1:s<.5?a.eb1:b.eb1,eb2:s<.5?a.eb2:b.eb2};
+ const lx=k=>a.X[k]==null?b.X[k]:b.X[k]==null?a.X[k]:lerp(a.X[k],b.X[k],s);P.X=Object.fromEntries(XK.map(k=>[k,lx(k)]));
  return{P,inten:lerp(a.w,b.w,s),act:b.m||e.act,si:b.si}}
 function spline(pts){const n=pts.length;let d='';for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];if(!i)d+=`M${f(p1[0])} ${f(p1[1])}`;
  d+=`C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}return d+'Z'}
@@ -643,6 +790,7 @@ function drawFig(e,ts,c){let{P,inten,act}=state(e,ts);if(c&&c.only){act=[c.only]
   if(M==='bike')s+=g(30,93,80,93,2)+g(47,88,44,60,2.4)+`<rect x="37" y="57" width="12" height="2.6" rx="1.3" fill="#3a3530"/>`+g(47,88,56,80,2)+g(58,80,70,42,2.2)+g(66,42,74,42,2.2,'#7a8087')+`<circle cx="68" cy="83" r="8" fill="#1c1f23" stroke="#555b61" stroke-width="1"/><circle cx="56" cy="80" r="1.4" fill="#7a8087"/>`;
   if(M==='rower')s+=g(16,88,86,88,2.6)+`<rect x="${f(H[0]-5)}" y="${f(H[1]+2)}" width="10" height="2.6" rx="1" fill="#3a3530"/>`+g(64,80,69,88,2,'#7a8087')+`<circle cx="88" cy="79" r="6.5" fill="#1c1f23" stroke="#555b61" stroke-width="1"/>`+g(87,77,W1[0],W1[1],.6,'#c9ced4');
   if(M==='elliptical')s+=g(28,92,78,92,2.4)+g(76,92,70,36,2.4)+`<rect x="64" y="31" width="12" height="6" rx="1.5" fill="#24282d" stroke="#555b61" stroke-width=".6"/>`+g(70,50,W2[0],W2[1],1.6,'#3a3f44')+g(70,50,W1[0],W1[1],1.8,'#7a8087')+g(A1[0],A1[1]+2,74,90,1.2,'#3a3f44')+g(A2[0],A2[1]+2,74,90,1,'#2d3034')}
+ if(A.ms)s+=machSide(A.ms,{H,S,W1,W2,tl});
  if(A.rack)A.rack.forEach(x=>{s+=`<g opacity=".7"><line x1="${x}" y1="94" x2="${x}" y2="-4" stroke="#555b61" stroke-width="2.2"/><rect x="${x-1}" y="${A.bench||A.incline?24:3}" width="5" height="2.2" rx=".6" fill="#7a8087"/></g>`});
  if(A.incline){const a=tl(-3,-6.2),b=tl(31,-6.2);s+=`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#3a3530" stroke-width="4.5" stroke-linecap="round"/><line x1="${f(a[0]-2)}" y1="${f(a[1]+1)}" x2="${f(a[0]+18)}" y2="${f(a[1]+1)}" stroke="#3a3530" stroke-width="4.5" stroke-linecap="round"/><line x1="${f(a[0]+12)}" y1="${f(a[1]+3)}" x2="${f(a[0]+12)}" y2="94" stroke="#555b61" stroke-width="2"/><line x1="${f(b[0]+4)}" y1="${f(b[1]+3)}" x2="${f(a[0]-2)}" y2="94" stroke="#555b61" stroke-width="1.6"/>`}
  if(A.cable){const[x,y]=A.cable;s+=`<rect x="${x-3}" y="${y-5}" width="6" height="${99-y}" rx="1" fill="#24282d" stroke="#555b61" stroke-width=".6"/>${[0,1,2,3,4].map(i=>`<rect x="${x-2.2}" y="${82+i*2.2}" width="4.4" height="1.6" fill="#555b61"/>`).join('')}<circle cx="${x}" cy="${y}" r="1.9" fill="#3a3f44" stroke="#a9adb3" stroke-width=".5"/><line x1="${x}" y1="${y}" x2="${f(W2[0])}" y2="${f(W2[1])}" stroke="#c9ced4" stroke-width=".55" opacity=".45"/><line x1="${x}" y1="${y}" x2="${f(W1[0])}" y2="${f(W1[1])}" stroke="#c9ced4" stroke-width=".7"/>`}
@@ -671,13 +819,101 @@ function drawFig(e,ts,c){let{P,inten,act}=state(e,ts);if(c&&c.only){act=[c.only]
  return s}
 function svg(id,size){return`<svg class="fig" data-ex="${id}" viewBox="-10 -16 120 114" width="${size}" height="${Math.round(size*.95)}" role="img" aria-label="${byId[id].n} movement"></svg>`}
 function stepsList(id){return`<ol class="steps" data-ex="${id}">${byId[id].steps.map(s=>`<li>${s.replace(/^\d+\.\s*/,'')}</li>`).join('')}</ol>`}
+// ---------- v6: machine drawings (side view) ----------
+function machSide(M,o){const{H,W1,W2,tl}=o,g=(x1,y1,x2,y2,w,c='#555b61',op=1)=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;
+ const pad=(a,b,w=4.6)=>g(a[0],a[1],b[0],b[1],w,'#3a3530'),stack=(x,y)=>`<rect x="${x}" y="${y}" width="9" height="${94-y}" rx="1.2" fill="#24282d" stroke="#555b61" stroke-width=".6"/>`+[0,1,2,3,4,5].map(i=>`<rect x="${x+1.4}" y="${80+i*2.3}" width="6.2" height="1.6" fill="#555b61"/>`).join('');
+ const seat=(x1,x2,y)=>pad([x1,y],[x2,y])+g((x1+x2)/2,y+2,(x1+x2)/2,93,2.2)+g(x1-10,94,x2+10,94,2.2);
+ const grip=(p,far)=>g(p[0],p[1]-2.4,p[0],p[1]+2.4,far?1.6:2.2,far?'#7a8087':'#a9adb3',far?.5:1);
+ const lever=(pv,far)=>{const w=far?W2:W1;return g(pv[0],pv[1],w[0],w[1],far?1.4:2,far?'#3a3f44':'#7a8087',far?.6:1)};
+ const yS=H[1]+3.6;let s='';
+ if(M==='chest'||M==='shoulder'){s+=stack(6,12)+g(24,94,24,16,2.4)+g(24,16,M==='chest'?56:40,16,2.2)+seat(28,50,yS)+pad(tl(-1,-6.8),tl(29,-6.8),5);
+  const pv=M==='chest'?[56,16]:[20,60];s+=lever(pv,1)+lever(pv)+grip(W2,1)+grip(W1)+`<circle cx="${pv[0]}" cy="${pv[1]}" r="1.6" fill="#3a3f44" stroke="#a9adb3" stroke-width=".5"/>`}
+ if(M==='row'){s+=stack(84,14)+g(80,94,80,18,2.4)+g(80,18,70,18,2.2)+seat(26,46,yS)+pad(tl(5,8),tl(20,8),5)+g(60,91,66,80,2,'#555b61')+g(66,80,66,94,2);
+  const pv=[70,18];s+=lever(pv,1)+lever(pv)+grip(W2,1)+grip(W1)+`<circle cx="70" cy="18" r="1.6" fill="#3a3f44" stroke="#a9adb3" stroke-width=".5"/>`}
+ if(M==='crunch'){s+=stack(6,20)+g(22,94,22,34,2.4)+seat(28,50,yS)+pad([34,yS-3],[29,yS-28],5)+g(58,93,60,86,2)+`<circle cx="61" cy="86" r="2.2" fill="#3a3530"/>`;
+  const pv=[34,48];s+=lever(pv,1)+lever(pv)+`<circle cx="${f(W1[0])}" cy="${f(W1[1])}" r="2.4" fill="#3a3530" stroke="#5c544b" stroke-width=".5"/><circle cx="34" cy="48" r="1.6" fill="#3a3f44" stroke="#a9adb3" stroke-width=".5"/>`}
+ if(M==='captain')s+=g(34,94,34,8,2.6)+g(24,94,64,94,2.4)+g(34,10,34,10,.1)+pad([39,18],[39,60],5)+g(34,43.5,58,43.5,2,'#555b61')+pad([40,42.5],[57,42.5],3.4)+g(58,38,58,44,2.2,'#a9adb3');
+ return s}
+
+// ---------- v6: locked front view (adapted from the 3D prototype renderer, no turning) ----------
+const V3={add:(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+ len:a=>Math.hypot(a[0],a[1],a[2]),mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],nrm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]},lerp:(a,b,s)=>[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s,a[2]+(b[2]-a[2])*s],
+ cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]};
+function ik3(A,B,L1,L2,pole){const d0=V3.sub(B,A);let d=V3.len(d0)||.001;const u=V3.mul(d0,1/d);d=Math.max(Math.abs(L1-L2)+.05,Math.min(d,L1+L2-.05));
+ const a=(L1*L1-L2*L2+d*d)/(2*d),h=Math.sqrt(Math.max(0,L1*L1-a*a));let p=V3.sub(pole,V3.mul(u,V3.dot(pole,u)));if(V3.len(p)<1e-4)p=[0,0,1];p=V3.nrm(p);
+ return[V3.add(V3.add(A,u,a),p,h),V3.add(A,u,d)]}
+const SEC=[[-2.5,-3.6,2.2,6.0],[0,-4.8,4.8,7.0],[4,-4.4,4.5,6.4],[9,-4.6,4.1,5.7],[14,-5.2,4.6,6.2],[19,-6,6.2,7.4],[23,-5.5,5.6,8.2],[25.8,-4,3.4,8.0],[27.4,-2.4,2.2,4.4]];
+function drawFront(e,ts,c){let{P,inten,act}=state(e,ts);if(c&&c.only){act=[c.only];inten=1}const A=e.anim,D=A.front,X=P.X||{};
+ const CX=50,pr=p=>[CX-p[2],p[1]],dep=p=>p[0]-CX;
+ const U=[Math.sin(rd(P.t)),-Math.cos(rd(P.t)),0],Fw=[-U[1],U[0],0],Z=[0,0,1],hz=X.hz||0,H=[P.H[0],P.H[1],hz],H2=[H[0],H[1]],sp=s=>V3.add(H,U,s);
+ // torso twist (yaw about the spine), spread up the spine so the hips stay square
+ const rot=(v,deg)=>{const a=rd(deg),c0=Math.cos(a),s0=Math.sin(a);return V3.add(V3.add(V3.mul(v,c0),V3.cross(U,v),s0),U,V3.dot(U,v)*(1-c0))};
+ const yaw=X.yaw||0,frm=s=>{const k=Math.max(0,Math.min(1,s/24));return{F:rot(Fw,yaw*k),Z:rot(Z,yaw*k)}},top=frm(26),Fu=top.F,Zu=top.Z;
+ const S=sp(LEN.to),S2=[S[0],S[1]],SW=7,HW=3.8;
+ const on=new Set(act),pulse=.5+.5*Math.sin(ts/260),lvl=.45+.55*inten;
+ const legs=[1,-1].map((k,i)=>{const f=i?P.f2:P.f1,K2=ik(H2,f,LEN.th,LEN.sh,1)[0],hp=V3.add(H,Z,k*HW),fz=X[i?'fz2':'fz1'];
+  const pole=V3.add(V3.nrm([K2[0]-H2[0],K2[1]-H2[1],0]),Z,k*((X.ko||0)*.6+.12));
+  const [K,An]=ik3(hp,[f[0],f[1],fz==null?k*D.fz:fz],LEN.th,LEN.sh,pole);const d=i?P.d2:P.d1,dl=Math.hypot(d[0],d[1])||1,Dv=V3.nrm([d[0]/dl,d[1]/dl,k*D.toe]);return{k,hp,K,An,Dv}});
+ const arms=[1,-1].map((k,i)=>{const T=i?P.T2:P.T1,eb=i?P.eb2:P.eb1,E2=ik(S2,T,LEN.ua,LEN.fa,-eb)[0],sh=V3.add(V3.add(H,U,25),Zu,k*SW);
+  const z=(i?X.z2:X.z1);const tz=z==null?k*(SW+.8):z;let tg=[T[0],T[1],tz+hz];if(yaw)tg=V3.add(H,rot(V3.sub(tg,H),yaw));
+  const pole=V3.add(rot(D.down?[0,1,0]:V3.nrm([E2[0]-S2[0],E2[1]-S2[1],0]),yaw),Zu,k*(D.eo||.35));
+  const [E,W]=ik3(sh,tg,LEN.ua,LEN.fa,pole);return{k,sh,E,W}});
+ const mus=(name,c3,ax,nm,rx,ry,dim=1,kk=.15)=>{const c2=pr(c3),a2=pr(V3.add(c3,ax,rx)),la=Math.hypot(a2[0]-c2[0],a2[1]-c2[1]),ang=Math.atan2(a2[1]-c2[1],a2[0]-c2[0])*180/Math.PI;
+  const fc=nm[0],dm=dim*(fc<-.15?.38:1),RX=Math.max(la,rx*.32),RY=ry*(.38+.62*Math.abs(fc)),a=on.has(name);
+  return`<path d="${belly(c2,ang,RX,RY,kk)}" ${a?`fill="#990000" fill-opacity="${f((.55+.35*pulse*lvl)*lvl*dm)}" stroke="#ff6b6b" stroke-opacity="${f(.9*lvl*dm)}" stroke-width=".45" filter="url(#glow)"`:`fill="#CFE2F3" fill-opacity="${f(.17*dm)}" stroke="#CFE2F3" stroke-opacity="${f(.72*dm)}" stroke-width=".34"`}/>`};
+ const frontOf=(u,F=Fw)=>{let n=V3.sub(F,V3.mul(u,V3.dot(F,u)));if(V3.len(n)<.2)n=V3.sub(U,V3.mul(u,V3.dot(U,u)));return V3.nrm(n)};
+ const L2=(p,q,r1,r2,bf,bb,mt)=>limb(pr(p),pr(q),r1,r2,bf,bb,mt);
+ const parts=[];
+ legs.forEach(g=>{const u=V3.nrm(V3.sub(g.K,g.hp)),n=frontOf(u),u2=V3.nrm(V3.sub(g.An,g.K)),n2=frontOf(u2),ft0=V3.add(g.An,g.Dv,-1.4),ft1=V3.add(g.An,g.Dv,6),inn=V3.nrm(V3.add(V3.mul(Z,-g.k),n,.5)),out=V3.nrm(V3.add(V3.mul(Z,g.k),n,.2));
+  parts.push({d:dep(g.K),fill:L2(g.hp,g.K,4.3,2.9,.6,.5)+L2(g.K,g.An,2.7,1.6,0,.9,.3)+L2(ft0,ft1,1.7,1,0,0,.5),
+   m:mus('quads',V3.add(V3.lerp(g.hp,g.K,.48),n,1.7),u,n,7.4,2.3,1,.1)+mus('adductors',V3.add(V3.add(V3.lerp(g.hp,g.K,.36),Z,-g.k*2.3),n,.4),u,inn,5.6,1.7,1,.2)+mus('abductors',V3.add(V3.add(V3.add(g.hp,Z,g.k*1.8),U,2.6),Fw,-.6),U,out,3.2,2.3,1,0)+mus('hams',V3.add(V3.lerp(g.hp,g.K,.46),n,-1.8),u,V3.mul(n,-1),7,2.1,1,-.1)+mus('calves',V3.add(V3.lerp(g.K,g.An,.3),n2,-1.5),u2,V3.mul(n2,-1),5,1.8,1,-.35)})});
+ arms.forEach(g=>{const u=V3.nrm(V3.sub(g.E,g.sh)),n=frontOf(u,Fu),u2=V3.nrm(V3.sub(g.W,g.E)),n2=frontOf(u2,Fu),fu=V3.add(g.W,u2,1.4),hp=pr(fu);
+  parts.push({d:dep(g.E),fill:L2(g.sh,g.E,2.8,1.9,.5,.5)+L2(g.E,g.W,2,1.3,.4,.2,.3)+`<circle cx="${f(hp[0])}" cy="${f(hp[1])}" r="1.5"/>`,
+   m:mus('delts',V3.add(V3.add(g.sh,U,.4),Zu,g.k*.9),u,V3.nrm(V3.add(V3.mul(Zu,g.k),U,.6)),3.5,2.9,1,-.25)+mus('biceps',V3.add(V3.lerp(g.sh,g.E,.56),n,1.05),u,n,4.6,1.55,1,.2)+mus('triceps',V3.add(V3.lerp(g.sh,g.E,.46),n,-1.1),u,V3.mul(n,-1),5,1.5,1,-.2)+mus('forearms',V3.add(V3.lerp(g.E,g.W,.32),n2,.3),u2,n2,4,1.35,1,-.35)})});
+ const hb=pr(H),ht=pr(S);let sx=ht[0]-hb[0],sy=ht[1]-hb[1],sl=Math.hypot(sx,sy);if(sl<.5){sx=0;sy=-1;sl=1}const nn=[-sy/sl,sx/sl],Lf=[],Rt=[];
+ SEC.forEach(([s0,vb,vf,hw])=>{const fr=frm(s0),c3=V3.add(sp(s0),fr.F,(vf+vb)/2),hd=(vf-vb)/2,c2=pr(c3);let mn=1e9,mx=-1e9;
+  for(let i=0;i<16;i++){const th=i/16*2*Math.PI,p=pr(V3.add(V3.add(c3,fr.F,hd*Math.cos(th)),fr.Z,hw*Math.sin(th))),q=(p[0]-c2[0])*nn[0]+(p[1]-c2[1])*nn[1];mn=Math.min(mn,q);mx=Math.max(mx,q)}
+  Rt.push([c2[0]+nn[0]*mx,c2[1]+nn[1]*mx]);Lf.push([c2[0]+nn[0]*mn,c2[1]+nn[1]*mn])});
+ const torso=spline([...Rt,...Lf.reverse()]);
+ const Nt=V3.add(V3.add(S,U,3.6),Fu,.9),C=V3.add(V3.add(Nt,U,4.4),Fu,.9),C2=pr(C),ta=Math.atan2(sy,sx)*180/Math.PI+90,side=Math.abs(Fu[2]);
+ const hair=spline([[3.9,-.5],[4.3,-3.6],[2.2,-5.5],[-1.6,-4.5],[-2.6,-1.5]].map(([a,b])=>pr(V3.add(V3.add(C,Fu,a),U,b))));
+ const nose=[[4.4,1.4],[5.7,-.7],[4.3,-1.1]].map(([a,b])=>pr(V3.add(V3.add(C,Fu,a),U,b)));
+ const head=`<ellipse cx="${f(C2[0])}" cy="${f(C2[1])}" rx="${f(4.6-.5*(1-side))}" ry="5.2" transform="rotate(${f(ta)} ${f(C2[0])} ${f(C2[1])})"/><path d="${hair}"/>${side>.2?`<path opacity="${f(side)}" d="M${f(nose[0][0])} ${f(nose[0][1])}L${f(nose[1][0])} ${f(nose[1][1])}L${f(nose[2][0])} ${f(nose[2][1])}Z"/>`:''}`;
+ const tc=[];[1,-1].forEach(k=>{const m1=frm(11),m2=frm(21);tc.push(mus('glutes',V3.add(V3.add(V3.add(H,U,.4),Fw,-3.4),Z,k*3),U,V3.nrm(V3.add(V3.mul(Fw,-1),Z,k*.5)),3.9,3.4,1,0),
+  mus('erectors',V3.add(V3.add(sp(8),Fw,-3.3),Z,k*1.3),U,V3.mul(Fw,-1),6,1.15,1,0),mus('lats',V3.add(V3.add(sp(17),m2.F,-3.5),m2.Z,k*4.6),U,V3.nrm(V3.add(V3.mul(m2.F,-1),m2.Z,k*.9)),6.6,1.9,1,.3),
+  mus('traps',V3.add(V3.add(sp(25.3),Fu,-2.3),Zu,k*2.6),Zu,V3.nrm(V3.add(V3.mul(Fu,-1),U,.6)),3,1.4,1,.2),mus('pecs',V3.add(V3.add(sp(21.4),m2.F,3.7),m2.Z,k*3.4),V3.nrm(V3.add(U,m2.Z,k*.5)),m2.F,3.9,2.4,1,.25),
+  mus('obliques',V3.add(V3.add(sp(10.5),m1.F,2.1),m1.Z,k*4.1),V3.nrm(V3.add(U,m1.Z,-k*.35)),V3.nrm(V3.add(V3.mul(m1.F,.7),m1.Z,k)),4.6,1.7,1,.1),
+  ...[7,10.6,14.2].map(z=>{const m=frm(z);return mus('abs',V3.add(V3.add(sp(z),m.F,3.05),m.Z,k*1.15),U,m.F,1.5,1.05,1,0)}))});
+ parts.push({d:dep(sp(13)),core:1,fill:`<path d="${torso}"/>${L2(S,Nt,2.4,2.2,0,0,.5)}${head}`,m:tc.join('')});
+ const ln=(a,b,st,w,o=1)=>{const p=pr(a),q=pr(b);return`<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="${st}" stroke-width="${w}" opacity="${o}" stroke-linecap="round"/>`};
+ const rr=(x,y,w,h,fl='#3a3530',st='#5c544b',r=1.5)=>`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${r}" fill="${fl}" stroke="${st}" stroke-width=".6"/>`;
+ // machine behind the body
+ let back='',front='';const M=A.fm,yS=H[1]+3.6;
+ if(M==='abd'||M==='add'||M==='torso'){back+=`<line x1="50" y1="${f(yS+4)}" x2="50" y2="94" stroke="#555b61" stroke-width="2.4"/><line x1="30" y1="94" x2="70" y2="94" stroke="#555b61" stroke-width="2.2"/>`+(M==='torso'?'':rr(39,yS-31,22,31,'#2e2a26'))+rr(32,yS,36,4.2);
+  if(M!=='torso')legs.forEach(g=>{const k=pr(g.K),o=M==='abd'?g.k:-g.k,x=k[0]-o*3.6;front+=rr(x-1.6,k[1]-4.5,3.2,9,'#3a3530','#7a8087',1.2)});
+  if(M!=='torso')arms.forEach(g=>{const w=pr(g.W);back+=`<line x1="${f(w[0])}" y1="${f(w[1]-2.5)}" x2="${f(w[0])}" y2="${f(yS+2)}" stroke="#7a8087" stroke-width="1.6"/>`});
+  if(M==='torso'){const c0=V3.add(sp(19),Fu,9),a=V3.add(c0,Zu,10),b=V3.add(c0,Zu,-10);front+=ln(a,b,'#3a3530',4.2,.9)+ln(V3.add(c0,Fu,.1),[c0[0],yS,0],'#555b61',1.6,.6)}}
+ if(M==='band'){const a=pr(V3.lerp(legs[0].hp,legs[0].K,.82)),b=pr(V3.lerp(legs[1].hp,legs[1].K,.82));front+=`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#d98b3a" stroke-width="1.2"/>`}
+ if(A.prop==='dbh'){const w=V3.lerp(arms[0].W,arms[1].W,.5),ax=Zu,hl=4.6,disc=c3=>{const p=pr(c3),mn=Math.max(.6,3.2*Math.abs(V3.dot(ax,[0,0,1])));return`<ellipse cx="${f(p[0])}" cy="${f(p[1])}" rx="${f(mn)}" ry="3.2" fill="#26292d" stroke="#a9adb3" stroke-width=".6"/>`};
+  const a=V3.add(w,ax,-hl),b=V3.add(w,ax,hl);front+=disc(a)+ln(a,b,'#a9adb3',1.3)+disc(b)}
+ // body
+ let body='';parts.sort((a,b)=>a.d-b.d).forEach(p=>{body+=`<g fill="#CFE2F3" opacity="${p.core?.24:.21}">${p.fill}</g>`;if(p.core)body+=`<g fill="none" stroke="#CFE2F3" stroke-opacity=".35" stroke-width=".35"><path d="${torso}"/><ellipse cx="${f(C2[0])}" cy="${f(C2[1])}" rx="${f(4.6-.5*(1-side))}" ry="5.2" transform="rotate(${f(ta)} ${f(C2[0])} ${f(C2[1])})"/></g>`;body+=p.m});
+ let s=`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+ s+=`<line x1="-10" y1="94.5" x2="110" y2="94.5" stroke="#3a3f44" stroke-width=".8"/>`;
+ if(A.roll){// side plank: draw the body upright, then lay it on its side, bottom elbow pinned to the floor
+  const pin=pr(arms[1].E),to=[72,91.2],deg=A.roll,tf=p=>{const x=p[0]-pin[0],y=p[1]-pin[1],a=rd(deg);return[to[0]+x*Math.cos(a)-y*Math.sin(a),to[1]+x*Math.sin(a)+y*Math.cos(a)]};
+  const ft=tf(pr(legs[0].An)),bx=ft[0],by=ft[1]+2.2;
+  s+=`<ellipse cx="45" cy="95.6" rx="30" ry="1.6" fill="#000" opacity=".45"/>`+rr(bx-9,by,18,4.5)+`<line x1="${f(bx-6)}" y1="${f(by+4.5)}" x2="${f(bx-7)}" y2="94" stroke="#555b61" stroke-width="2"/><line x1="${f(bx+6)}" y1="${f(by+4.5)}" x2="${f(bx+7)}" y2="94" stroke="#555b61" stroke-width="2"/>`;
+  s+=`<g transform="translate(${f(to[0])} ${f(to[1])}) rotate(${deg}) translate(${f(-pin[0])} ${f(-pin[1])})">${body}</g>`;return s}
+ const mid=pr(V3.lerp(legs[0].An,legs[1].An,.5));s+=`<ellipse cx="${f(mid[0])}" cy="95.6" rx="18" ry="1.6" fill="#000" opacity=".45"/>`;
+ return s+back+body+front}
 // per-figure clocks (explore view: pause, step, speed, isolate a muscle)
 const CLK={};function clk(id){return CLK[id]||(CLK[id]={off:0,o:performance.now(),sp:1,p:0,pt:0,only:null})}
 function clkT(c,ts){return c.p?c.pt:c.off+(ts-c.o)*c.sp}
 function clkSet(c,t,p){c.off=t;c.o=performance.now();c.p=p?1:0;c.pt=t}
 let _lt=0;(function tick(ts){requestAnimationFrame(tick);if(ts-_lt<33)return;_lt=ts;
  const T=el=>{const c=el.dataset.clk&&CLK[el.dataset.clk];return[c?clkT(c,ts):ts,c]};
- document.querySelectorAll('svg.fig').forEach(el=>{const e=byId[el.dataset.ex];if(e){const[t,c]=T(el);el.innerHTML=drawFig(e,t,c)}});
+ document.querySelectorAll('svg.fig').forEach(el=>{const e=byId[el.dataset.ex];if(e){const[t,c]=T(el);el.innerHTML=e.anim.front?drawFront(e,t,c):drawFig(e,t,c)}});
  document.querySelectorAll('ol.steps').forEach(ol=>{const st=state(byId[ol.dataset.ex],T(ol)[0]);[...ol.children].forEach((li,i)=>li.classList.toggle('on',i===st.si))});
  document.querySelectorAll('[data-curstep]').forEach(el=>{const e=byId[el.dataset.ex],st=state(e,T(el)[0]),txt=(st.si+1)+'. '+e.steps[st.si].replace(/^\d+\.\s*/,'');if(el.textContent!==txt)el.textContent=txt})})(0);
 // ---------- generator ----------
@@ -687,15 +923,15 @@ let checkin={feel:new Set(),restA:new Set(),hurt:new Set(),sore:new Set(),work:n
 function weekUse(){const cut=Date.now()-7*864e5,m={};S.sessions.filter(x=>new Date(x.date).getTime()>=cut).forEach(x=>new Set(x.exercises).forEach(id=>m[id]=(m[id]||0)+1));return m}
 function lastRecent(){const l=S.sessions[S.sessions.length-1];return l&&Date.now()-new Date(l.date).getTime()<7*864e5?l.exercises:[]}
 let WK=null,LAST=null,RELAX=[];
-function score(e){if(!hasEq(e))return -999;if(e.stress.some(a=>checkin.hurt.has(a))||e.work.some(a=>checkin.hurt.has(a)))return -999;
+function score(e){if(!hasEq(e))return -999;const kd=kindOf(e),pf=curLoc().pref||'mix',kb=pf==='mach'?(kd==='machine'?4:kd==='cable'?1:0):pf==='free'&&kd==='machine'?-30:0;if(e.stress.some(a=>checkin.hurt.has(a))||e.work.some(a=>checkin.hurt.has(a)))return -999;
  let s=Math.random()*1.5;e.work.forEach(a=>{if(checkin.work.has(a))s+=3;if(checkin.sore.has(a))s-=2});
  const wk=WK||weekUse(),last=LAST||lastRecent();
  if(last.includes(e.id)||(wk[e.id]||0)>=2)s-=40;else if(wk[e.id])s-=3;
  if(ISO[e.id])s-=.8;const tr=curTier();if(tr==='push'&&POWER.includes(e.id))s+=1.5;if(tr==='easy'){if(HEAVY.includes(e.id))s-=2.5;if(GENTLE.includes(e.id))s+=1}
- if(checkin.restA&&e.work.some(a=>checkin.restA.has(a)))s-=4;return s}
+ if(checkin.restA&&e.work.some(a=>checkin.restA.has(a)))s-=4;return s+kb}
 function pick(role,used,fams){const c=EX.filter(e=>e.role===role&&!used.has(e.id)).map(e=>{const b=score(e);return[b-(fams&&fams.has(e.fam)?60:0),e,b]}).filter(x=>x[2]>-500).sort((a,b)=>b[0]-a[0]);
  return c[0]?c[0][1]:null}
-const FB={squat:['hinge','single','core','pull','push'],hinge:['single','squat','core','pull','push'],single:['hinge','squat','core','pull','push'],push:['pull','core','single','hinge','squat'],pull:['push','core','hinge','single','squat'],core:['hinge','pull','push','single','squat']};
+const FB={squat:['hinge','single','hips','core','pull','push'],hinge:['single','squat','hips','core','pull','push'],single:['hinge','squat','hips','core','pull','push'],push:['pull','core','single','hinge','squat'],pull:['push','core','hinge','single','squat'],core:['hinge','pull','push','single','squat']};
 function generate(){RELAX=[];WK=weekUse();LAST=lastRecent();const used=new Set(),fams=new Set(),m=checkin.minutes,four=m>=50,nC=m>=75?3:2;
  const R=[['squat','push','pull','core'],['hinge','single','pull','push'],['single','push','pull','core']].slice(0,nC);
  const plan=R.map(roles=>{const r=four?roles:roles.slice(0,3),out=[];
@@ -703,11 +939,11 @@ function generate(){RELAX=[];WK=weekUse();LAST=lastRecent();const used=new Set()
  SWAPPED=capRepeats(plan);RELAX=plan.flat().filter(id=>LAST.includes(id)||(WK[id]||0)>=2).map(id=>byId[id].n);WK=LAST=null;return plan}
 // ---------- progression ----------
 // units: each piece of equipment at a location is lb or kg
-const UDEF={lb:{db:[5,10,15,20,25,30,35,40,45,50],kb:[18,26,35,44,53],bar:45,bbMax:315,cMin:5,cMax:150,cStep:5,ball:15},kg:{db:[2,4,6,8,10,12,14,16,18,20,22.5,25],kb:[8,12,16,20,24,28,32],bar:20,bbMax:140,cMin:2.5,cMax:70,cStep:2.5,ball:7}};
+const UDEF={lb:{db:[5,10,15,20,25,30,35,40,45,50],kb:[18,26,35,44,53],bar:45,bbMax:315,cMin:5,cMax:150,cStep:5,ball:15,mMin:10,mMax:250,mStep:10},kg:{db:[2,4,6,8,10,12,14,16,18,20,22.5,25],kb:[8,12,16,20,24,28,32],bar:20,bbMax:140,cMin:2.5,cMax:70,cStep:2.5,ball:7,mMin:5,mMax:110,mStep:5}};
 function uOf(eq,L){L=L||curLoc();return(L.u&&L.u[eq])||'lb'}
 function conv(w,from,to){from=from||'lb';to=to||'lb';if(from===to)return w;return from==='kg'?w*2.20462:w/2.20462}
 function stepList(eq){const L=curLoc(),r=(a,b,st)=>{const o=[];for(let w=a;w<=b+1e-9;w+=st)o.push(Math.round(w*100)/100);return o};let o=null;
- if(eq==='db')o=L.db;else if(eq==='kb')o=L.kb;else if(eq==='bb')o=r(L.bar,L.bbMax,uOf('bb',L)==='kg'?2.5:5);else if(eq==='cable')o=r(L.cMin,L.cMax,L.cStep||5);else if(eq==='ball')o=[L.ball];
+ if(eq==='db')o=L.db;else if(eq==='kb')o=L.kb;else if(eq==='bb')o=r(L.bar,L.bbMax,uOf('bb',L)==='kg'?2.5:5);else if(eq==='cable')o=r(L.cMin,L.cMax,L.cStep||5);else if(eq==='ball')o=[L.ball];else if(eq==='mach')o=r(L.mMin,L.mMax,L.mStep||10);
  return o&&o.length?o:null}
 function nearest(list,w){return list.reduce((p,c)=>Math.abs(c-w)<Math.abs(p-w)?c:p,list[0])}
 function shift(eq,w,dir){const L=stepList(eq);if(!L)return w;const i=L.indexOf(nearest(L,w));return L[Math.max(0,Math.min(L.length-1,i+dir))]}
@@ -718,13 +954,15 @@ function suggestStart(id){const e=byId[id],h=S.log[id],L=stepList(e.eq),u=uOf(e.
  if(!h){return{w:L?L[Math.min(1,L.length-1)]:0,reps:lo,u,note:'First time — pick a conservative weight and rate honestly.'}}
  let{w,reps,rate}=h.last;const lu=h.last.u||'lb';if(L)w=nearest(L,conv(w,lu,u));
  let note='Last time: '+(L?h.last.w+' '+lu+' × ':'')+reps+(T?' s':'')+' — '+rate;
- if(T){reps=Math.max(lo,Math.min(reps,hi));
+ if(T&&!L){reps=rate==='easy'?Math.min(reps+5,hi+20):rate==='hard'?Math.max(lo,reps-5):reps;note+=rate==='easy'?' → +5 s.':rate==='hard'?' → 5 s less.':' → same time.'}
+ else if(T){reps=Math.max(lo,Math.min(reps,hi));
   if(rate==='easy'&&L){w=shift(e.eq,w,1);note+=' → heavier, same time.'}else if(rate==='hard'&&L){w=shift(e.eq,w,-1);note+=' → lighter, same time.'}else note+=' → same weight and time.'}
  else if(rate==='easy'){if(L){w=shift(e.eq,w,1);reps=lo;note+=' → load up.'}else{reps=Math.min(up2(reps),hi+6);note+=' → +2 reps, slower tempo.'}}
  else if(rate==='right'){if(L&&reps>=hi){w=shift(e.eq,w,1);reps=lo;note+=' → top of range, load up.'}else{reps=Math.min(up2(reps),L?hi:hi+6);note+=' → +2 reps.'}}
  else{if(L){w=shift(e.eq,w,-1);reps=Math.min(Math.max(lo,evenUp(reps)),hi);note+=' → back off one step, own the form.'}else{reps=Math.max(lo,dn2(reps));note+=' → 2 fewer reps, strict.'}}
  return{w:L?nearest(L,w):w,reps,u,note}}
 function nextSet(id,w,reps,rate){const e=byId[id],L=stepList(e.eq),u=uOf(e.eq),T=e.unit==='s'||e.unit==='min',[lo,hi]=rng(e),top=L&&w>=L[L.length-1];
+ if(T&&!L){if(rate==='easy')return{w,reps:Math.min(reps+5,hi+20),u,note:'Easy → +5 s.'};if(rate==='hard')return{w,reps:Math.max(lo,reps-5),u,note:'Hard → 5 s less, hold the line.'};return{w,reps,u,note:'Right on → same time.'}}
  if(T){if(rate==='easy'&&L&&!top)return{w:shift(e.eq,w,1),reps,u,note:'Easy → heavier, same time.'};if(rate==='hard'&&L)return{w:shift(e.eq,w,-1),reps,u,note:'Hard → lighter, same time.'};return{w,reps,u,note:rate==='easy'?'Easy → heaviest weight here; keep the time.':'Same weight, same time.'}}
  if(rate==='easy'){if(L&&!top)return{w:shift(e.eq,w,1),reps:lo,u,note:'Easy → up one weight.'};return{w,reps:up2(reps),u,note:'Easy → +2 reps, 3 s lowering.'}}
  if(rate==='right'){if(L&&!top&&reps>=hi)return{w:shift(e.eq,w,1),reps:lo,u,note:'Top of range → up one weight.'};return{w,reps:Math.min(up2(reps),L?hi:hi+6),u,note:'Right on → same weight, +2 reps.'}}
@@ -732,13 +970,13 @@ function nextSet(id,w,reps,rate){const e=byId[id],L=stepList(e.eq),u=uOf(e.eq),T
  return{w,reps:Math.max(lo,dn2(reps)),u,note:'Hard → same weight, 2 fewer reps, perfect form.'}}
 function repTxt(e,r){return r+(e.unit==='min'?' min':e.unit==='s'?' s':e.unit==='/side'?' reps per side':' reps')}
 function loadTxt(e,t){if(!stepList(e.eq)||!t||!t.w)return e.eq==='cardio'?EQL[e.id]:e.eq==='trx'?'Bodyweight (TRX)':e.eq==='band'?'Band':'Bodyweight';const U=uOf(e.eq),L=curLoc();
- return e.eq==='db'?(/^Two/.test(e.hold)?'2 × '+t.w+' '+U+' dumbbells':t.w+' '+U+' dumbbell'):e.eq==='kb'?t.w+' '+U+' kettlebell':e.eq==='bb'?t.w+' '+U+' barbell ('+plateMath(t.w,L.bar,U)+')':e.eq==='cable'?t.w+' '+U+' on the stack':t.w+' '+U+' ball'}
+ return e.eq==='db'?(/^Two/.test(e.hold)?'2 × '+t.w+' '+U+' dumbbells':t.w+' '+U+' dumbbell'):e.eq==='kb'?t.w+' '+U+' kettlebell':e.eq==='bb'?t.w+' '+U+' barbell ('+plateMath(t.w,L.bar,U)+')':e.eq==='cable'||e.eq==='mach'?t.w+' '+U+' on the stack':t.w+' '+U+' ball'}
 // ---------- views ----------
 const app=document.getElementById('app');let view='start';
 const LET=i=>'ABCD'[i]||String(i+1);
-const ROLE={squat:'Squat',hinge:'Hinge',single:'Single-leg',push:'Push',pull:'Pull',core:'Core / carry',cardio:'Cardio'};
-const EQN={cardio:'Cardio machine',db:'Dumbbells',kb:'Kettlebell',bw:'Bodyweight',bar:'Pull-up bar',band:'Resistance band',bb:'Barbell',cable:'Cable',ball:'Slam ball',trx:'TRX'};
-const MUS={quads:'Quadriceps',hams:'Hamstrings',calves:'Calves',glutes:'Glutes',erectors:'Spinal erectors',lats:'Lats',traps:'Traps / upper back',pecs:'Chest (pecs)',delts:'Shoulders (delts)',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms / grip',abs:'Abs / core'};
+const ROLE={squat:'Squat',hinge:'Hinge',single:'Single-leg',push:'Push',pull:'Pull',core:'Core / carry',cardio:'Cardio',hips:'Hips (in / out)'};
+const EQN={cardio:'Cardio machine',db:'Dumbbells',kb:'Kettlebell',bw:'Bodyweight',bar:'Pull-up bar',band:'Resistance band',bb:'Barbell',cable:'Cable',ball:'Slam ball',trx:'TRX',mach:'Machine stack'};
+const MUS={quads:'Quadriceps',hams:'Hamstrings',calves:'Calves',glutes:'Glutes',erectors:'Spinal erectors',lats:'Lats',traps:'Traps / upper back',pecs:'Chest (pecs)',delts:'Shoulders (delts)',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms / grip',abs:'Abs / core',obliques:'Obliques',adductors:'Inner thighs (adductors)',abductors:'Outer hips (abductors)'};
 const ic=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${d}</svg>`;
 const ICON={play:ic('<path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/>'),
  pause:ic('<rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor"/>'),
@@ -770,9 +1008,17 @@ function tierOf(set){if(['sleep','headache','stress'].some(k=>set.has(k)))return
 const TIERMSG={push:'OK, let’s do this.',steady:'OK, let’s get the body moving then.',easy:'OK, let’s just get the blood flowing.'};
 const TIERL={push:'Push day',steady:'Steady day',easy:'Easy day'};
 function curTier(){return S.current?(S.current.tier||'steady'):tierOf(checkin.feel)}
-const POWER=['swing','slam','sideslam','bbsquat','bbbench','pullup','dip','bbsplit'],HEAVY=['bbsquat','bbsplit','bbbench','incline','slam','sideslam','swing','tgu','pullup','dip'],GENTLE=['bridge','deadbug','row','facepull','goblet','pushup','trxrow','lunge'];
-const TYPE={squat:'lower',hinge:'lower',single:'lower',push:'upush',pull:'upull',core:'core',cardio:'cardio'};
+const POWER=['swing','slam','sideslam','bbsquat','bbbench','pullup','dip','bbsplit'],HEAVY=['bbsquat','bbsplit','bbbench','incline','slam','sideslam','swing','tgu','pullup','dip'],GENTLE=['bridge','deadbug','row','facepull','goblet','pushup','trxrow','lunge','mchest','mrow','mabd','madd','mcrunch','latwalk'];
+const TYPE={squat:'lower',hinge:'lower',single:'lower',push:'upush',pull:'upull',core:'core',cardio:'cardio',hips:'lower'};
 const TYPEL={upush:'Upper push',upull:'Upper pull',lower:'Lower body',core:'Core',cardio:'Cardio'};
+// v6: what kind of kit an exercise uses
+const KINDL={any:'Any kit',machine:'Machines',free:'Free weights',cable:'Cable',bw:'Bodyweight & bands',cardio:'Cardio'},KIND1={machine:'Machine',free:'Free weight',cable:'Cable',bw:'Bodyweight',cardio:'Cardio'};
+function kindOf(e){return e.req.some(k=>MACH.includes(k))?'machine':e.eq==='cable'?'cable':e.eq==='cardio'?'cardio':['db','kb','bb','ball'].includes(e.eq)?'free':'bw'}
+const kBadge=e=>{const k=kindOf(e);return`<span class="kbdg k-${k}">${KIND1[k]}</span>`};
+function eqName(e){return kindOf(e)==='machine'?(e.id==='captain'?'Captain’s chair':EQL[e.req[0]]+' machine'):EQN[e.eq]}
+function twinOf(e){if(TWIN[e.id])return byId[TWIN[e.id]];const m=Object.keys(TWIN).find(k=>TWIN[k]===e.id);return m?byId[m]:null}
+function twinLine(e){const t=twinOf(e);if(!t)return'';return`<div class="mut" style="margin:2px 0 6px">${kindOf(e)==='machine'?'No machine? Free-weight match':'Machine version'}: <b style="color:var(--ink)">${t.n}</b>${hasEq(t)?'':' <span class="mini">(not at this location)</span>'}</div>`}
+const kindChips=(id,cur)=>`<div class="chips sub" id="${id}">${['any','machine','free','cable','bw'].map(k=>`<button class="chip ${cur===k?'work':''}" data-k="${k}">${KINDL[k]}</button>`).join('')}</div>`;
 function typeLabel(e){const t=TYPE[e.role];return TYPEL[t]+(t==='lower'?' · '+ROLE[e.role]:'')}
 function typeMatch(e,f,sub){if(f==='all')return true;if(TYPE[e.role]!==f)return false;return f!=='lower'||!sub||sub==='all'||e.role===sub}
 // progression adjusted for the day's readiness
@@ -787,7 +1033,7 @@ function nextSetT(id,w,reps,rate){const tr=S.current&&S.current.tier,e=byId[id];
 // recovery: never more than two exercises repeated from the previous workout
 function prevEx(){const l=S.sessions[S.sessions.length-1];return l?l.exercises:[]}
 function altFor(id,P,opt){opt=opt||{};const cur=byId[id],inP=new Set(P.flat()),fams=new Set(P.flat().filter(x=>x!==id).map(x=>byId[x].fam)),avoid=new Set(opt.avoid||[]),areas=opt.areas||new Set();
- const c=EX.filter(e=>!inP.has(e.id)&&!avoid.has(e.id)&&hasEq(e)&&(e.role==='cardio')===(cur.role==='cardio')&&!fams.has(e.fam)&&!e.work.some(a=>areas.has(a))).map(e=>[score(e)+(e.role===cur.role?100:TYPE[e.role]===TYPE[cur.role]?50:0),e]).filter(x=>x[0]>-500).sort((a,b)=>b[0]-a[0]);
+ const c=EX.filter(e=>!inP.has(e.id)&&!avoid.has(e.id)&&hasEq(e)&&(e.role==='cardio')===(cur.role==='cardio')&&!fams.has(e.fam)&&!e.work.some(a=>areas.has(a))).map(e=>[score(e)+(e.role===cur.role?100:TYPE[e.role]===TYPE[cur.role]?50:0)+(e.fam===cur.fam?30:0),e]).filter(x=>x[0]>-500).sort((a,b)=>b[0]-a[0]);
  return c[0]?c[0][1].id:null}
 function capRepeats(P){const last=prevEx(),rep=P.flat().filter(id=>last.includes(id)),out=[];
  rep.slice(2).forEach(id=>{const a=altFor(id,P,{avoid:last});if(a){P.forEach(c=>{const i=c.indexOf(id);if(i>=0)c[i]=a});out.push([byId[id].n,byId[a].n])}});return out}
@@ -833,9 +1079,9 @@ let lastTier=null;function vStart(){const n=S.sessions.length;const opts=lenOpts
 
 // ---------- choose / explore ----------
 let pk=null;
-function newPick(){return{all:false,mode:'choose',nc:2,per:0,rounds:checkin.rounds,minutes:checkin.minutes,sel:[[],[],[],[]],act:0,filter:'all',exp:[]}}
+function newPick(){return{all:false,mode:'choose',nc:2,per:0,rounds:checkin.rounds,minutes:checkin.minutes,sel:[[],[],[],[]],act:0,filter:'all',kind:'any',exp:[]}}
 function vPick(){if(!pk)pk=newPick();const P=pk,ch=P.mode==='choose';
- const list=EX.filter(e=>typeMatch(e,P.filter,P.sub)&&(P.all||hasEq(e)));const LOC=curLoc(),hidden=EX.filter(e=>!hasEq(e)).length;
+ const list=EX.filter(e=>typeMatch(e,P.filter,P.sub)&&(P.all||hasEq(e))&&(!P.kind||P.kind==='any'||kindOf(e)===P.kind));const LOC=curLoc(),hidden=EX.filter(e=>!hasEq(e)).length;
  const where=id=>P.sel.findIndex((c,i)=>i<P.nc&&c.includes(id));
  const total=P.sel.slice(0,P.nc).reduce((a,c)=>a+c.length,0);
  const segN=(id,vals,cur,lab=v=>v)=>`<div class="seg sm" id="${id}">${vals.map(v=>`<button data-x="${v}" class="${cur==v?'on':''}">${lab(v)}</button>`).join('')}</div>`;
@@ -852,15 +1098,16 @@ function vPick(){if(!pk)pk=newPick();const P=pk,ch=P.mode==='choose';
  :`<div class="mut" style="margin:10px 0">Tick exercises to queue them, then step through each one full-screen — or tap any card to open it now.</div>`}
  <div class="opt" style="margin-top:6px"><span>At <b style="color:var(--ink)">${esc(LOC.name)}</b>${hidden&&!P.all?` · ${hidden} need other equipment`:''}</span><button class="pill" id="pall" aria-pressed="${P.all}">${P.all?'Showing all equipment':'Show all equipment'}</button></div>
  <div class="chips" id="pf" style="margin:8px 0">${['all','upush','upull','lower','core','cardio'].map(r=>`<button class="chip ${P.filter==r?'work':''}" data-f="${r}">${r==='all'?'All':TYPEL[r]}</button>`).join('')}</div>
- ${P.filter==='lower'?`<div class="chips sub" id="pfs">${['all','squat','hinge','single'].map(r=>`<button class="chip ${(P.sub||'all')==r?'work':''}" data-s="${r}">${r==='all'?'All lower':ROLE[r]}</button>`).join('')}</div>`:''}
+ ${P.filter==='lower'?`<div class="chips sub" id="pfs">${['all','squat','hinge','single','hips'].map(r=>`<button class="chip ${(P.sub||'all')==r?'work':''}" data-s="${r}">${r==='all'?'All lower':ROLE[r]}</button>`).join('')}</div>`:''}
+ ${kindChips('pfk',P.kind||'any')}
  <div id="plist">${list.map(e=>{const w=where(e.id),on=ch?w>=0:P.exp.includes(e.id),pos=w>=0?P.sel[w].indexOf(e.id)+1:0;return`<div class="card pk ${on?'pon':''}">
    <label class="ck"><input type="checkbox" data-id="${e.id}" ${on?'checked':''} aria-label="${ch?'Choose':'Explore'} ${e.n}"><span class="box">${on?(ch?LET(w)+pos:ICON.check):''}</span></label>
-   <button class="pbody" data-open="${e.id}" aria-label="Open ${e.n} details">${svg(e.id,84)}<span class="ptxt"><b>${e.n}</b><span class="desc">${e.desc}</span><span class="mut">${typeLabel(e)} · ${EQN[e.eq]} · ${e.reps[0]}–${e.reps[1]}${e.unit==='min'?' min':e.unit||''}</span>${hasEq(e)?'':`<span class="tag warn" style="align-self:flex-start">Needs ${e.req.filter(k=>!LOC.eq.includes(k)).map(k=>EQL[k]).join(', ')}</span>`}</span></button></div>`}).join('')||'<div class="mut" style="margin:16px 0">Nothing in this category at this location. Tap “Show all equipment” to see everything.</div>'}</div>
+   <button class="pbody" data-open="${e.id}" aria-label="Open ${e.n} details">${svg(e.id,84)}<span class="ptxt"><b>${e.n} ${kBadge(e)}</b><span class="desc">${e.desc}</span><span class="mut">${typeLabel(e)} · ${eqName(e)} · ${e.reps[0]}–${e.reps[1]}${e.unit==='min'?' min':e.unit||''}</span>${hasEq(e)?'':`<span class="tag warn" style="align-self:flex-start">Needs ${e.req.filter(k=>!LOC.eq.includes(k)).map(k=>EQL[k]).join(', ')}</span>`}</span></button></div>`}).join('')||'<div class="mut" style="margin:16px 0">Nothing in this category at this location. Tap “Show all equipment” to see everything.</div>'}</div>
  <div class="dock"><div class="dk">${ch?`<button class="btn" id="pgo" ${total?'':'disabled'}>Review workout · ${total} exercise${total==1?'':'s'} ${ICON.right}</button>`
   :`<button class="btn" id="pgo" ${P.exp.length?'':'disabled'}>Explore ${P.exp.length?P.exp.length+' selected':'— tick some first'} ${ICON.right}</button>`}</div></div>`;
  const re=()=>{const y=window.scrollY;vPick();window.scrollTo(0,y)};
  app.querySelectorAll('#pmode button').forEach(b=>b.onclick=()=>{P.mode=b.dataset.m;re()});
- app.querySelectorAll('#pf button').forEach(b=>b.onclick=()=>{P.filter=b.dataset.f;P.sub='all';re()});app.querySelectorAll('#pfs button').forEach(b=>b.onclick=()=>{P.sub=b.dataset.s;re()});app.querySelector('#pall').onclick=()=>{P.all=!P.all;re()};
+ app.querySelectorAll('#pf button').forEach(b=>b.onclick=()=>{P.filter=b.dataset.f;P.sub='all';re()});app.querySelectorAll('#pfs button').forEach(b=>b.onclick=()=>{P.sub=b.dataset.s;re()});app.querySelectorAll('#pfk button').forEach(b=>b.onclick=()=>{P.kind=b.dataset.k;re()});app.querySelector('#pall').onclick=()=>{P.all=!P.all;re()};
  if(ch){app.querySelectorAll('#pnc button').forEach(b=>b.onclick=()=>{P.nc=+b.dataset.x;P.act=Math.min(P.act,P.nc-1);re()});
   app.querySelectorAll('#pper button').forEach(b=>b.onclick=()=>{P.per=+b.dataset.x;if(P.per){let cut=0;P.sel.forEach((c,i)=>{if(c.length>P.per){cut+=c.length-P.per;P.sel[i]=c.slice(0,P.per)}});if(cut)toast(`Trimmed ${cut} exercise${cut>1?'s':''} to fit ${P.per} per circuit`)}re()});
   app.querySelectorAll('#prd button').forEach(b=>b.onclick=()=>{P.rounds=+b.dataset.x;re()});
@@ -887,8 +1134,8 @@ function vExplore(){const id=expQ[expI],e=byId[id];if(!e)return nav('pick');cons
   <span class="mut">${expQ.length>1?`${expI+1} of ${expQ.length}`:''}</span>
   <span class="row" style="gap:6px"><button class="ib" id="xprev" aria-label="Previous exercise" ${expI?'':'disabled'}>${ICON.left}</button><button class="ib" id="xnext" aria-label="Next exercise" ${expI<expQ.length-1?'':'disabled'}>${ICON.right}</button></span></div>
  <h2>${e.n}</h2><div class="desc" style="font-size:15px">${e.desc}</div>
- <div style="margin:6px 0"><span class="tag">${typeLabel(e)}</span><span class="tag">${e.req.map(k=>EQL[k]).join(' + ')||'Bodyweight'}</span><span class="tag">${e.reps[0]}–${e.reps[1]}${e.unit==='min'?' min':e.unit==='s'?' s':' reps'+(e.unit==='/side'?' / side':'')}</span></div>
- ${holdBox(e)}
+ <div style="margin:6px 0">${kBadge(e)}<span class="tag">${typeLabel(e)}</span><span class="tag">${kindOf(e)==='machine'?eqName(e):e.req.map(k=>EQL[k]).join(' + ')||'Bodyweight'}</span>${e.anim.front?'<span class="tag">Front view</span>':''}<span class="tag">${e.reps[0]}–${e.reps[1]}${e.unit==='min'?' min':e.unit==='s'?' s':' reps'+(e.unit==='/side'?' / side':'')}</span></div>
+ ${twinLine(e)}${holdBox(e)}
  <div class="big xfig"><svg class="fig" data-ex="${id}" data-clk="x" viewBox="-10 -16 120 114" role="img" aria-label="${e.n} movement"></svg></div>
  <div class="xstep" data-curstep data-ex="${id}" data-clk="x" aria-live="polite"></div>
  <div class="xctl"><button class="ib" id="xsb" aria-label="Previous step">${ICON.rew}</button><button class="ib big1" id="xpp" aria-label="${c.p?'Play':'Pause'}">${c.p?ICON.play:ICON.pause}</button><button class="ib" id="xsf" aria-label="Next step">${ICON.fwd}</button>
@@ -975,21 +1222,22 @@ function moveMenu(P,ci,i,refresh,onSwapId){const id=P[ci][i],e=byId[id];closeMen
   refresh()});el.querySelector('[data-a]').focus()}
 function closeMenu(){document.querySelectorAll('.sheet.menu,.sheet.pick').forEach(x=>x.remove())}
 let pickF={f:'all',sub:'all',q:'',all:false};
-function openPicker(P,curId,onPick){const cur=byId[curId];pickF={f:TYPE[cur.role],sub:'all',q:'',all:false};
+function openPicker(P,curId,onPick){const cur=byId[curId];pickF={f:TYPE[cur.role],sub:'all',q:'',all:false,k:'any'};
  const el=document.createElement('div');el.className='sheet pick';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Swap exercise');document.body.appendChild(el);
  const last=prevEx(),inP=new Set(P.flat());
  const draw=()=>{const fams={};P.flat().filter(x=>x!==curId).forEach(x=>fams[byId[x].fam]=byId[x].n);
-  const list=EX.filter(e=>e.id!==curId&&typeMatch(e,pickF.f,pickF.sub)&&(pickF.all||hasEq(e))&&(!pickF.q||e.n.toLowerCase().includes(pickF.q.toLowerCase()))).sort((a,b)=>(TYPE[b.role]===TYPE[cur.role])-(TYPE[a.role]===TYPE[cur.role])||a.n.localeCompare(b.n));
+  const list=EX.filter(e=>e.id!==curId&&typeMatch(e,pickF.f,pickF.sub)&&(pickF.all||hasEq(e))&&(pickF.k==='any'||kindOf(e)===pickF.k)&&(!pickF.q||e.n.toLowerCase().includes(pickF.q.toLowerCase()))).sort((a,b)=>(b.fam===cur.fam)-(a.fam===cur.fam)||(TYPE[b.role]===TYPE[cur.role])-(TYPE[a.role]===TYPE[cur.role])||a.n.localeCompare(b.n));
   el.innerHTML=`<div class="sh-in"><div class="row" style="justify-content:space-between"><h2>Swap ${cur.n}</h2><button class="ib" id="pkx" aria-label="Close">${ICON.x}</button></div>
   <label class="fld"><span>Search</span><input id="pkq" value="${esc(pickF.q)}" placeholder="Exercise name" inputmode="search"></label>
   <div class="chips" id="pkf">${['all','upush','upull','lower','core','cardio'].map(k=>`<button class="chip ${pickF.f===k?'work':''}" data-f="${k}">${k==='all'?'All':TYPEL[k]}</button>`).join('')}</div>
-  ${pickF.f==='lower'?`<div class="chips sub" id="pks">${['all','squat','hinge','single'].map(k=>`<button class="chip ${pickF.sub===k?'work':''}" data-s="${k}">${k==='all'?'All lower':ROLE[k]}</button>`).join('')}</div>`:''}
+  ${kindChips('pkk',pickF.k)}
+  ${pickF.f==='lower'?`<div class="chips sub" id="pks">${['all','squat','hinge','single','hips'].map(k=>`<button class="chip ${pickF.sub===k?'work':''}" data-s="${k}">${k==='all'?'All lower':ROLE[k]}</button>`).join('')}</div>`:''}
   <div class="opt"><span>${pickF.all?'All equipment':'At '+esc(curLoc().name)}</span><button class="pill" id="pka">${pickF.all?'Only this location':'Show all equipment'}</button></div>
   <div id="pkl">${list.map(e=>{const fl=[];if(inP.has(e.id))fl.push('Already in this workout');if(last.includes(e.id))fl.push('In last workout');if(fams[e.fam])fl.push('Similar to '+fams[e.fam]);if(!hasEq(e))fl.push('Not at this location');
-   return`<button class="prow pkr ${inP.has(e.id)?'used':''}" data-id="${e.id}" ${inP.has(e.id)?'aria-disabled="true"':''}>${svg(e.id,56)}<span style="flex:1;min-width:0;text-align:left"><b>${e.n}</b><span class="mut" style="display:block">${typeLabel(e)} · ${EQN[e.eq]}</span>${fl.length?`<span class="mini" style="color:#e3c46a">${fl.join(' · ')}</span>`:''}</span></button>`}).join('')||'<div class="mut">No matches.</div>'}</div></div>`;
+   return`<button class="prow pkr ${inP.has(e.id)?'used':''}" data-id="${e.id}" ${inP.has(e.id)?'aria-disabled="true"':''}>${svg(e.id,56)}<span style="flex:1;min-width:0;text-align:left"><b>${e.n}</b> ${kBadge(e)}<span class="mut" style="display:block">${typeLabel(e)} · ${eqName(e)}${e.fam===cur.fam&&e.id!==curId?' · <span style="color:var(--acc)">same movement</span>':''}</span>${fl.length?`<span class="mini" style="color:#e3c46a">${fl.join(' · ')}</span>`:''}</span></button>`}).join('')||'<div class="mut">No matches.</div>'}</div></div>`;
   el.querySelector('#pkx').onclick=closeMenu;
   const q=el.querySelector('#pkq');q.oninput=()=>{pickF.q=q.value;const pos=q.selectionStart;draw();const q2=el.querySelector('#pkq');q2.focus();q2.setSelectionRange(pos,pos)};
-  el.querySelectorAll('#pkf button').forEach(b=>b.onclick=()=>{pickF.f=b.dataset.f;pickF.sub='all';draw()});el.querySelectorAll('#pks button').forEach(b=>b.onclick=()=>{pickF.sub=b.dataset.s;draw()});
+  el.querySelectorAll('#pkf button').forEach(b=>b.onclick=()=>{pickF.f=b.dataset.f;pickF.sub='all';draw()});el.querySelectorAll('#pks button').forEach(b=>b.onclick=()=>{pickF.sub=b.dataset.s;draw()});el.querySelectorAll('#pkk button').forEach(b=>b.onclick=()=>{pickF.k=b.dataset.k;draw()});
   el.querySelector('#pka').onclick=()=>{pickF.all=!pickF.all;draw()};
   el.querySelectorAll('.pkr').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(inP.has(id))return toast('That one is already in this workout — drag it instead');closeMenu();onPick(id)})};
  draw()}
@@ -1187,19 +1435,22 @@ function importData(D,mode){D=migrate(JSON.parse(JSON.stringify(D)));delete D.ap
  toast(mode==='replace'?`Replaced: ${n} workouts loaded`:`Merged: ${n} new workout${n==1?'':'s'} added`);nav('set')}
 // ---------- location editor ----------
 let locEd=null;
-function vLoc(){const L=locEd;if(!L)return nav('set');const has=k=>L.eq.includes(k);
+function vLoc(){const L=locEd;if(!L)return nav('set');const has=k=>L.eq.includes(k),stackM=MACH.filter(k=>k!=='captain').some(has);
  const U=k=>(L.u&&L.u[k])||'lb',useg=k=>`<span class="useg" role="group" aria-label="Units">${['lb','kg'].map(v=>`<button data-uk="${k}" data-uv="${v}" class="${U(k)===v?'on':''}" aria-pressed="${U(k)===v}">${v}</button>`).join('')}</span>`;
  const fld=(id,label,val,hint)=>`<label class="fld"><span>${label}</span><input id="${id}" value="${esc(val)}" inputmode="decimal">${hint?`<small class="mut">${hint}</small>`:''}</label>`;
  app.innerHTML=`<div class="xtop"><button class="pill" id="lback">${ICON.left}<span>Settings</span></button></div>
  <h2>${L.isNew?'New location':'Edit location'}</h2>
  <label class="fld"><span>Nickname</span><input id="lname" value="${esc(L.name)}" maxlength="24" placeholder="Home, Office gym, Hotel…" inputmode="text"></label>
- <h3>Equipment here</h3><div class="chips" id="leq">${Object.entries(EQL).map(([k,v])=>`<button class="chip ${has(k)?'work':''}" data-k="${k}" aria-pressed="${has(k)}">${v}</button>`).join('')}</div>
- <div class="mut" style="margin-top:6px">Bodyweight exercises are always available.</div>
- ${has('db')||has('kb')||has('barbell')||has('cable')||has('ball')?'<h3>Weights here</h3>':''}
+ <h3>Equipment here</h3><div class="mut">Bodyweight exercises are always available.</div>
+ <div id="leq">${EQG.map(([g,ks],gi)=>`<div class="uhead"><b>${g}</b><button class="pill" data-g="${gi}">${ks.every(has)?'Clear':'Select all'}</button></div><div class="chips" style="margin-top:8px">${ks.map(k=>`<button class="chip ${has(k)?'work':''}" data-k="${k}" aria-pressed="${has(k)}">${EQL[k]}</button>`).join('')}</div>`).join('')}</div>
+ ${MACH.some(has)?`<h3>Automatic workouts here</h3><div class="seg" id="lpref">${[['mach','Machines'],['mix','Mix'],['free','Free weights']].map(([v,l])=>`<button data-p="${v}" class="${(L.pref||'mix')===v?'on':''}" aria-pressed="${(L.pref||'mix')===v}">${l}</button>`).join('')}</div>
+ <div class="mut" style="margin-top:6px">${{mach:'Machines are picked first wherever one fits; free weights fill the rest.',mix:'Machines and free weights are picked on equal terms.',free:'Machines are used only when nothing else fits.'}[L.pref||'mix']} You can still choose or swap in anything yourself.</div>`:''}
+ ${has('db')||has('kb')||has('barbell')||has('cable')||has('ball')||stackM?'<h3>Weights here</h3>':''}
  ${has('db')?`<div class="uhead"><b>Dumbbells</b>${useg('db')}</div>`+fld('ldb',`Per dumbbell, in ${U('db')}, comma separated`,L.db.join(', ')):''}
  ${has('kb')?`<div class="uhead"><b>Kettlebells</b>${useg('kb')}</div>`+fld('lkb',`In ${U('kb')}, comma separated`,L.kb.join(', ')):''}
  ${has('barbell')?`<div class="uhead"><b>Barbell + plates</b>${useg('bb')}</div><div class="row" style="gap:12px">${fld('lbar',`Bar (${U('bb')})`,L.bar)}${fld('lbbmax',`Heaviest load (${U('bb')})`,L.bbMax)}</div><div class="mut">${U('bb')==='kg'?'Loads go up 2.5 kg at a time (a 1.25 kg plate per side).':'Loads go up 5 lb at a time (a 2.5 lb plate per side).'}</div>`:''}
  ${has('cable')?`<div class="uhead"><b>Cable stack</b>${useg('cable')}</div><div class="row" style="gap:12px">${fld('lcmin',`Lightest (${U('cable')})`,L.cMin)}${fld('lcmax','Heaviest',L.cMax)}${fld('lcstep','Step',L.cStep)}</div>`:''}
+ ${stackM?`<div class="uhead"><b>Machine stacks</b>${useg('mach')}</div><div class="row" style="gap:12px">${fld('lmmin',`Lightest (${U('mach')})`,L.mMin)}${fld('lmmax','Heaviest',L.mMax)}${fld('lmstep','Step',L.mStep)}</div><div class="mut">One setting shared by every weight-stack machine here. If a machine’s stack differs, use its closest pin.</div>`:''}
  ${has('ball')?`<div class="uhead"><b>Slam ball</b>${useg('ball')}</div>`+fld('lball',`Weight (${U('ball')})`,L.ball):''}
  <button class="btn" id="lsave">Save location</button>
  ${!L.isNew&&S.locs.length>1?'<button class="btn sec" id="ldel" style="color:var(--warn);border-color:var(--warn)">Delete location</button>':''}`;
@@ -1208,7 +1459,8 @@ function vLoc(){const L=locEd;if(!L)return nav('set');const has=k=>L.eq.includes
   if(g('ldb')!==null)L.db=nums(g('ldb'));if(g('lkb')!==null)L.kb=nums(g('lkb'));
   if(g('lbar')!==null){L.bar=+g('lbar')||45;L.bbMax=Math.max(L.bar,+g('lbbmax')||315)}
   if(g('lcmin')!==null){L.cMin=+g('lcmin')||5;L.cStep=+g('lcstep')||5;L.cMax=Math.max(L.cMin,+g('lcmax')||150)}
-  if(g('lball')!==null)L.ball=+g('lball')||15};
+  if(g('lball')!==null)L.ball=+g('lball')||15;
+  if(g('lmmin')!==null){const d=UDEF[U('mach')];L.mMin=+g('lmmin')||d.mMin;L.mStep=+g('lmstep')||d.mStep;L.mMax=Math.max(L.mMin,+g('lmmax')||d.mMax)}};
  app.querySelector('#lback').onclick=()=>nav('set');
  app.querySelectorAll('[data-uk]').forEach(b=>b.onclick=()=>{grab();const k=b.dataset.uk,v=b.dataset.uv,o=U(k);if(o===v)return;L.u=Object.assign({},L.u,{[k]:v});
   const A=UDEF[o],B=UDEF[v],same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);let swapped=true;
@@ -1216,9 +1468,13 @@ function vLoc(){const L=locEd;if(!L)return nav('set');const has=k=>L.eq.includes
   else if(k==='kb'){if(same(L.kb,A.kb))L.kb=B.kb.slice();else swapped=false}
   else if(k==='bb'){if(L.bar===A.bar&&L.bbMax===A.bbMax){L.bar=B.bar;L.bbMax=B.bbMax}else swapped=false}
   else if(k==='cable'){if(L.cMin===A.cMin&&L.cMax===A.cMax&&L.cStep===A.cStep){L.cMin=B.cMin;L.cMax=B.cMax;L.cStep=B.cStep}else swapped=false}
+  else if(k==='mach'){if(L.mMin===A.mMin&&L.mMax===A.mMax&&L.mStep===A.mStep){L.mMin=B.mMin;L.mMax=B.mMax;L.mStep=B.mStep}else swapped=false}
   else if(k==='ball'){L.ball=Math.round(conv(L.ball,o,v)*2)/2}
   if(!swapped)toast(`Now in ${v} — check the numbers match what's printed on your weights`);const y=window.scrollY;vLoc();window.scrollTo(0,y)});
- app.querySelectorAll('#leq button').forEach(b=>b.onclick=()=>{grab();const k=b.dataset.k;L.eq=has(k)?L.eq.filter(x=>x!==k):[...L.eq,k];const y=window.scrollY;vLoc();window.scrollTo(0,y)});
+ const reL=()=>{const y=window.scrollY;vLoc();window.scrollTo(0,y)};
+ app.querySelectorAll('#leq [data-k]').forEach(b=>b.onclick=()=>{grab();const k=b.dataset.k;L.eq=has(k)?L.eq.filter(x=>x!==k):[...L.eq,k];reL()});
+ app.querySelectorAll('#leq [data-g]').forEach(b=>b.onclick=()=>{grab();const ks=EQG[+b.dataset.g][1],all=ks.every(has);L.eq=all?L.eq.filter(x=>!ks.includes(x)):[...new Set([...L.eq,...ks])];reL()});
+ app.querySelectorAll('#lpref button').forEach(b=>b.onclick=()=>{grab();L.pref=b.dataset.p;reL()});
  app.querySelector('#lsave').onclick=()=>{grab();L.name=L.name.trim();if(!L.name)return toast('Give the location a nickname');
   if(L.eq.includes('db')&&!L.db.length)return toast('List at least one dumbbell weight');if(L.eq.includes('kb')&&!L.kb.length)return toast('List at least one kettlebell weight');
   const isNew=L.isNew;delete L.isNew;const i=S.locs.findIndex(x=>x.id===L.id);if(i>=0)S.locs[i]=L;else S.locs.push(L);if(isNew)S.loc=L.id;save();locEd=null;toast(isNew?`${L.name} added and selected`:'Location saved');nav('set')};
